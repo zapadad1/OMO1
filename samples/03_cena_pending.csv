@@ -1,0 +1,2 @@
+transaction_id;rental_id;purpose;amount_minor;currency;status;paid_at
+TX-CENA;R-001;NAJEM;200000;CZK;PENDING;

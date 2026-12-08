@@ -1,0 +1,1 @@
+PASS: Node.js PDFKit; PDF načteno parserem; 1 strana, Jan Novák, důvod doplatku a vratka 4 300,00 Kč v textové vrstvě.

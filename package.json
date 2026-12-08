@@ -1,0 +1,27 @@
+{
+  "name": "uhk-pronajem-u6",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Jednoduchy prototyp evidence pronajmu vozidel pro OMO1",
+  "author": "Zapadlo Adam",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test --test-concurrency=1 tests/app.test.js tests/dom.test.js",
+    "test:server": "node --test tests/app.test.js",
+    "test:dom": "node --test tests/dom.test.js",
+    "test:browser": "node tests/browser-smoke.cjs"
+  },
+  "dependencies": {
+    "csv-parse": "6.1.0",
+    "jpeg-js": "0.4.4",
+    "pdfkit": "0.21.0",
+    "pngjs": "7.0.0"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0"
+  }
+}

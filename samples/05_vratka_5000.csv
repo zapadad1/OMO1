@@ -1,0 +1,2 @@
+transaction_id;rental_id;purpose;amount_minor;currency;status;paid_at
+TX-VRATKA;R-001;VRATKA_KAUCE;500000;CZK;CONFIRMED;2026-12-08T16:00:00+01:00

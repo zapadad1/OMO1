@@ -1,0 +1,37 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> uhk-pronajem-u6@2.0.0 test
+> node --test --test-concurrency=1 tests/app.test.js tests/dom.test.js
+
+✔ 01 Happy path: predani, D=700, vratka 4300, PDF a fyzicke predani dokumentu (301.069816ms)
+✔ 02 Chybejici fotografie blokuji predani, doplneni odblokuje (65.307113ms)
+✔ 03 PENDING nelze predat, potvrzeni stejneho ID pote projde (83.494312ms)
+✔ 04 Opakovany import a konflikt castky (84.795373ms)
+✔ 05 Nespravna vratka a dve potvrzena ID stejneho ucelu blokuji konec (95.726904ms)
+✔ 06 Poznamka uhrazeno nemeni potvrzeni platby (95.304194ms)
+✔ 07 Role na serveru a odmitnuti zastaraleho soubezneho zapisu (92.89377ms)
+✔ 08 Lhuta 15 min se neobnovuje a pozdni platba neobnovi predani (60.452809ms)
+✔ 09 Eskalace po 24 h, novy PENDING neposouva termin (97.109988ms)
+✔ 10 Vypadek importu a simulovana chyba PDF s naslednou opravou (162.195801ms)
+✔ 11 Zmena doplatku prepocita vratku, po platbe je uzamcena (81.805114ms)
+✔ 12 Kontrola spravce je nutna pro PDF (156.613732ms)
+✔ 13 Chybna hlavicka a falesna fotografie zachovaji ulozene podklady (83.002538ms)
+✔ 14 SQLite zachova data, prihlaseni a cas pri znovuotevreni serveru (61.310478ms)
+✔ 15 Skutecna chyba rendereru nevytvori falesny konec ani PDF (101.275972ms)
+✔ 16 Uzavreny pronajem nelze zmenit novou transakci (166.610669ms)
+✔ 17 Hranicni hodnoty vyporadani v celych halerich (27.961456ms)
+✔ 18 Neprihlaseny pristup, cizi Origin a chybna aplikacni hlavicka (29.26139ms)
+✔ 19 Soubene pozadavky na PDF nevytvori duplicitu ani ztraceny zapis (124.222911ms)
+✔ 20 Po skutecnem ukonceni a novem spusteni procesu zustane SQLite (678.115994ms)
+✔ 21 Neplatne kalendarni datum, desetinne km a vysoke palivo se odmitnou (40.068939ms)
+✔ DOM 01 Prihlaseni a filtr pracuji, zadne chyby JavaScriptu (259.39647ms)
+✔ DOM 02 Opravneni spravce a prepinani obrazovek (131.186867ms)
+✔ DOM 03 Klikaci logika happy path a validace, nejde o vizualni test prohlizece (577.869007ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4500.536995

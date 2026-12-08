@@ -1,0 +1,3 @@
+transaction_id;rental_id;purpose;amount_minor;currency;status;paid_at
+TX-CENA;R-001;NAJEM;200000;CZK;CONFIRMED;2026-12-08T10:00:00+01:00
+TX-KAUCE;R-001;KAUCE;500000;CZK;CONFIRMED;2026-12-08T10:01:00+01:00
