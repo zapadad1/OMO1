@@ -1,20 +1,30 @@
-Vytvoř jednoduchou webovou aplikaci s využitím Node.js podle Ú5 projektu OMO1.
-Autor: Zapadlo Adam. Spuštění ve VS Code: npm install a npm start; bez Pythonu.
+Zadání prototypu – OMO1, Ú6
+Autor: Zapadlo Adam
 
-Čtyři obrazovky: přehled pronájmů, detail s protokoly a vyúčtováním, dostupnost vozidel, výjimky.
-Tři testovací účty: obsluha, správce vozového parku a vedoucí. Oprávnění musí kontrolovat server.
-Údaje přebírej z již potvrzených zkušebních pronájmů. Nové rezervace, smlouvy, skutečné platby, servis a nehody jsou mimo modul.
+Vytvoř jednoduchou webovou aplikaci v Node.js podle analytického zadání Ú5 a procesu TO-BE. Použij SQLite a připrav spuštění příkazy npm install a npm start.
 
-Předání vyžaduje ověřené doklady, nájemné a kauci potvrzené poskytovatelem, protokol a pět kategorií snímků: přední, zadní, levá, pravá strana a palubní panel.
-Při vrácení pracovník zapíše čas, nájezd, palivo a případný odůvodněný doplatek podle smlouvy.
-Kauce K a doplatek D v celých haléřích CZK: vratka max(K-D,0), další úhrada max(D-K,0).
-Provádění převodu je mimo aplikaci; potvrzení skutečného výsledku pochází z CSV, nikoli z poznámky.
-CSV UTF-8 se středníkem: transaction_id;rental_id;purpose;amount_minor;currency;status;paid_at.
-Účely: NAJEM, KAUCE, VRATKA_KAUCE, DOPLATEK. Stavy: CONFIRMED, PENDING, FAILED.
-Stejné ID nesmí zdvojit platbu ani přepsat potvrzenou částku. PENDING neznamená zaplaceno.
-Předání je po 15 min bez ověřené úhrady blokované; po 24 h čekání na konečné platby přebírá případ vedoucí. Import ani restart lhůty neobnoví.
-Dostupnost potvrzuje správce v jediné sdílené evidenci; odmítni zastaralou verzi zápisu.
-PDF vytvoř až po ověřeném vypořádání a kontrole správce. Samotné PDF pronájem neukončuje; až potvrzení fyzického předání dokumentů zákazníkovi.
-Zachovej podklady při výpadku importu či tvorby PDF. Při opravě nevytvářej duplicitní dokument.
-Uchovávej zkušební data v SQLite i po restartu. Prototyp má být přehledný a nepřiměřeně se nerozrůstat.
-Připrav návod, testovací CSV, označené testovací obrázky, testy a krátký protokol. Rozliš provedené testy od neověřeného vzhledu v reálném prohlížeči.
+Rozsah
+- Čtyři obrazovky: přehled pronájmů, detail s protokoly a vyúčtováním, dostupnost vozidel a výjimky.
+- Role: pracovník autopůjčovny, správce vozového parku a vedoucí. Oprávnění ověřuj na serveru.
+- Pracuj s již potvrzenými testovacími pronájmy. Tvorba rezervací, smlouvy, skutečné převody, servis a nehody jsou mimo modul.
+
+Procesní pravidla
+- Předání vyžaduje převzaté ověření dokladů, potvrzené nájemné a kauci, protokol a pět kategorií fotografií: přední, zadní, levá a pravá strana vozidla a palubní panel.
+- Při vrácení obsluha zapisuje čas, nájezd, palivo a případný doplatek s odůvodněním podle smlouvy.
+- Z kauce K a doplatku D vypočítej vratku max(K-D,0) a další úhradu max(D-K,0). Částky ukládej v celých haléřích CZK.
+- Skutečné převody probíhají mimo aplikaci. Jejich stav dokládá CSV, nikoli poznámka obsluhy.
+- Lhůta pro počáteční úhradu je 15 minut od zahájení kontroly. První potvrzení všech počátečních plateb ji ukončí. Import ani restart lhůtu neobnovuje.
+- Po 24 hodinách čekání na konečné platby předej případ vedoucímu; opakovaný import termín neposouvá.
+- Dostupnost spravuje správce v jediné evidenci. Odmítni zápis ze zastaralé verze.
+- PDF vytvoř po ověřeném vypořádání a kontrole správce. Pronájem ukonči až po potvrzení fyzického předání dokumentů.
+- Při chybě importu nebo tvorby PDF zachovej podklady a umožni opakování bez duplicit. Data a termíny musí přežít restart.
+
+Rozhraní plateb
+CSV v UTF-8, oddělovač středník:
+transaction_id;rental_id;purpose;amount_minor;currency;status;paid_at
+Účely: NAJEM, KAUCE, VRATKA_KAUCE, DOPLATEK.
+Stavy: CONFIRMED, PENDING, FAILED.
+Stejné ID nesmí zdvojit platbu ani přepsat potvrzenou částku. PENDING nepovažuj za zaplacení.
+
+Výstupy a ověření
+Připrav návod, testovací CSV, označené testovací snímky, automatizované testy a stručný protokol ověření. Pokryj běžný průchod i hlavní výjimky. Uváděj pouze skutečně provedené kontroly a pojmenuj zbývající omezení.
